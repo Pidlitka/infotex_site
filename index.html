@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Студрада ННІ ІНФОТЕХ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/img/logo.webp" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/2.webp"
+      fetchpriority="high"
+      media="(min-width: 641px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/2-phone.webp"
+      fetchpriority="high"
+      media="(max-width: 640px)"
+    />
+  </head>
+  <body>
+    <!-- хедер -->
+    <header class="header">
+      <div class="container header__inner">
+        <a href="#hero" class="logo">
+          <img
+            src="assets/img/logo.webp"
+            alt="Логотип Студради ННІ ІНФОТЕХ"
+            class="logo__img"
+          />
+          <span class="logo__text">Студрада ННІ ІНФОТЕХ</span>
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="Головна навігація">
+          <a href="#hero" class="nav__link">Головна</a>
+          <a href="#members" class="nav__link">Учасники</a>
+          <a href="#activities" class="nav__link">Діяльність</a>
+          <a href="#documents" class="nav__link">Документи</a>
+        </nav>
+
+        <button
+          type="button"
+          class="burger"
+          id="burger"
+          aria-label="Відкрити меню"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- hero -->
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero__overlay"></div>
+
+        <div class="container hero__content">
+          <h1 class="hero__title">
+            <span class="hero__title-main">Студрада</span>
+            <span class="hero__title-sub">
+              Навчально-наукового інституту Інформаційних та Освітніх Технологій
+            </span>
+          </h1>
+        </div>
+      </section>
+
+      <!-- учасники -->
+      <section class="section" id="members">
+        <div class="container">
+          <h2 class="section__title">Учасники</h2>
+
+          <div
+            class="slider"
+            id="memberSlider"
+            tabindex="0"
+            aria-roledescription="карусель"
+          >
+            <button
+              type="button"
+              class="slider__arrow"
+              id="prevMember"
+              aria-label="Попередній учасник"
+            >
+              <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="slider__content" id="memberCard" aria-live="polite">
+              <div class="slider__media">
+                <div class="slider__backdrop" aria-hidden="true"></div>
+                <img
+                  src=""
+                  alt="Учасник"
+                  class="slider__photo"
+                  id="memberPhoto"
+                />
+              </div>
+
+              <div class="slider__info">
+                <h3 class="slider__name" id="memberName"></h3>
+                <p class="slider__role" id="memberRole"></p>
+                <p class="slider__bio" id="memberBio"></p>
+                <span class="slider__specialty" id="memberSpecialty"></span>
+
+                <div class="slider__contact" id="memberContact" hidden>
+                  <a
+                    href=""
+                    class="slider__specialty slider__specialty--link"
+                    id="memberEmail"
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="slider__arrow"
+              id="nextMember"
+              aria-label="Наступний учасник"
+            >
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div
+            class="slider__dots"
+            id="memberDots"
+            role="group"
+            aria-label="Вибір учасника"
+          ></div>
+          <div class="slider__counter" id="memberCounter">01/11</div>
+
+          <hr class="section__divider" />
+        </div>
+      </section>
+      <!-- діяльність -->
+      <section class="section" id="activities">
+        <div class="container">
+          <h2 class="section__title">Чим ми займаємося?</h2>
+
+          <div class="about">
+            <div class="collage" aria-hidden="true">
+              <div class="collage__slot collage__slot--big"></div>
+              <div class="collage__slot"></div>
+              <div class="collage__slot"></div>
+            </div>
+
+            <div class="about__text">
+              <p class="about__lead">
+                Студрада ННІ ІНФОТЕХ — це команда, яка перетворює студентські
+                ідеї на реальні зміни.
+              </p>
+              <p class="about__desc">
+                Представляємо інтереси студентів перед адміністрацією,
+                підтримуємо їхні ініціативи та організовуємо освітні, культурні
+                й волонтерські заходи.
+              </p>
+
+              <ul class="tags">
+                <li>Волонтерство</li>
+                <li>Допомога студентам</li>
+                <li>Івенти</li>
+              </ul>
+            </div>
+          </div>
+
+          <hr class="section__divider" />
+        </div>
+      </section>
+      <!-- документи -->
+      <section class="section" id="documents">
+        <div class="container">
+          <h2 class="section__title">Документи</h2>
+
+          <div class="docs">
+            <div class="doc">
+              <button
+                type="button"
+                class="doc__head"
+                id="docBtn1"
+                aria-expanded="false"
+                aria-controls="doc1"
+              >
+                <span class="doc__icon" aria-hidden="true"
+                  ><i class="bi bi-file-earmark-text"></i
+                ></span>
+                <span class="doc__title"
+                  >Положення про студентське самоврядування</span
+                >
+                <i
+                  class="bi bi-chevron-down doc__chevron"
+                  aria-hidden="true"
+                ></i>
+              </button>
+
+              <div
+                class="doc__body"
+                id="doc1"
+                role="region"
+                aria-labelledby="docBtn1"
+              >
+                <div class="doc__inner">
+                  <p class="doc__desc">
+                    Положення про студентське самоврядування Черкаського
+                    національного університету імені Богдана Хмельницького.
+                  </p>
+
+                  <div class="doc__actions">
+                    <a
+                      class="doc__btn doc__btn--primary"
+                      href="assets/poloshenna_stud_sam.pdf"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i> Переглянути
+                      повністю
+                    </a>
+                    <a
+                      class="doc__btn doc__btn--ghost"
+                      href="assets/poloshenna_stud_sam.pdf"
+                      download
+                    >
+                      <i class="bi bi-download" aria-hidden="true"></i>
+                      Завантажити PDF
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc">
+              <button
+                type="button"
+                class="doc__head"
+                id="docBtn2"
+                aria-expanded="false"
+                aria-controls="doc2"
+              >
+                <span class="doc__icon" aria-hidden="true"
+                  ><i class="bi bi-file-earmark-text"></i
+                ></span>
+                <span class="doc__title"
+                  >Положення про академічну доброчесність</span
+                >
+                <i
+                  class="bi bi-chevron-down doc__chevron"
+                  aria-hidden="true"
+                ></i>
+              </button>
+
+              <div
+                class="doc__body"
+                id="doc2"
+                role="region"
+                aria-labelledby="docBtn2"
+              >
+                <div class="doc__inner">
+                  <p class="doc__desc">
+                    Положення про академічну доброчесність Черкаського
+                    національного університету імені Богдана Хмельницького.
+                  </p>
+
+                  <div class="doc__actions">
+                    <a
+                      class="doc__btn doc__btn--primary"
+                      href="assets/poloshenna_stud_sam.pdf"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i> Переглянути
+                      повністю
+                    </a>
+                    <a
+                      class="doc__btn doc__btn--ghost"
+                      href="assets/poloshenna_stud_sam.pdf"
+                      download
+                    >
+                      <i class="bi bi-download" aria-hidden="true"></i>
+                      Завантажити PDF
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- копія блоку .doc зі зміненими id (docBtn2 / doc2) -->
+          </div>
+
+          <hr class="section__divider" />
+        </div>
+      </section>
+    </main>
+    <!-- footer -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <!-- Бренд -->
+        <div class="footer__col footer__brand">
+          <a href="#hero" class="logo">
+            <img src="assets/img/logo.webp" alt="ІНФОТЕХ" class="logo__img" />
+            <span class="logo__text">Студрада ННІ ІНФОТЕХ</span>
+          </a>
+          <p class="footer__desc">
+            Студентське самоврядування Навчально-наукового інституту
+            Інформаційних та Освітніх Технологій.
+          </p>
+
+          <div class="socials">
+            <a
+              href="https://www.instagram.com/nni_infoteh/."
+              class="socials__link"
+              aria-label="Instagram"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+
+            <a
+              href="https://t.me/nni_infoteh"
+              class="socials__link"
+              aria-label="Telegram"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-telegram" aria-hidden="true"></i>
+            </a>
+
+            <a
+              href="https://www.tiktok.com/@nni.infoteh"
+              class="socials__link"
+              aria-label="TikTok"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-tiktok" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer__col" aria-label="Навігація у футері">
+          <h4 class="footer__title">Розділи</h4>
+          <a href="#hero" class="nav__link">Головна</a>
+          <a href="#members" class="nav__link">Учасники</a>
+          <a href="#activities" class="nav__link">Діяльність</a>
+          <a href="#documents" class="nav__link">Документи</a>
+        </nav>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Контакти</h4>
+          <a href="mailto:studrada@infotex.edu.ua">studrada@infotex.edu.ua</a>
+          <span>бульвар Шевченка, 81, Черкаси, Черкаська область, 18031</span>
+          <a href="https://cdu.edu.ua/" target="_blank" rel="noopener"
+            >Сайт університету</a
+          >
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+          <span>© 2027 Студрада ННІ ІНФОТЕХ</span>
+          <a href="#hero" class="footer__top">Нагору ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
+
+<!-- НОВИНИ ПРИБРАТИ ЦЕ АЖ НА ПОТОМ ПОТОМ ПОТОМ І ОБСУДИТЬ -->
+<!-- іще може опитування далі вкладка але хз обсудить -->
+<!-- не забудь оновить про акадм доброчесність -->
