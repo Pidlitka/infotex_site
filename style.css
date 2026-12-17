@@ -940,9 +940,3 @@ a {
     transition: none;
   }
 }
-
-@media (max-width: 640px) {
-  .hero {
-    background-image: url("assets/img/hero-800.webp");
-  }
-}
