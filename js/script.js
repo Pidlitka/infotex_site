@@ -5,7 +5,7 @@ const members = [
     bio: "Керує діяльністю студентської ради, координує роботу її відділів та представляє інтереси студентів.",
     specialty:
       "G7 Автоматизація, комп’ютерно-інтегровані технології та робототехніка",
-    photo: "assets/img/students/golova.webp",
+    photo: "golova",
     email: "zinchenko.yurii1625@vu.cdu.edu.ua",
   },
   {
@@ -13,7 +13,7 @@ const members = [
     role: "Виборний представник",
     bio: "Представляє інтереси студентів, бере участь у роботі студентської ради та підтримує студентські ініціативи.",
     specialty: "F6 Інформаційні системи та технології",
-    photo: "assets/img/students/viborniy.webp",
+    photo: "viborniy",
     email: "hordiienko.oleksandr1623@vu.cdu.edu.ua",
   },
   {
@@ -21,7 +21,7 @@ const members = [
     role: "Заступник голови студентської ради",
     bio: "Допомагає голові в організації роботи студентської ради та бере на себе його обов’язки за відсутності або за дорученням.",
     specialty: "A4.04 Середня освіта (Математика)",
-    photo: "assets/img/students/zastupnik.webp",
+    photo: "zastupnik",
     email: "koshelnyk.daria1625@vu.cdu.edu.ua",
   },
   {
@@ -29,7 +29,7 @@ const members = [
     role: "Відділ освіти та науки",
     bio: "Організовує освітні й наукові заходи, підтримує студентські ініціативи та збирає пропозиції щодо покращення навчального процесу.",
     specialty: "A4.04 Середня освіта (Математика)",
-    photo: "assets/img/students/osvitaInayka.webp",
+    photo: "osvitaInayka",
     email: "nemtsan.anastasiia1624@vu.cdu.edu.ua",
   },
   {
@@ -38,7 +38,7 @@ const members = [
     bio: "Організовує культурні заходи, концерти та конкурси, підтримує творчі ініціативи студентів і розвиває культурне життя університету.",
     specialty:
       "G7 Автоматизація, комп’ютерно-інтегровані технології та робототехніка",
-    photo: "assets/img/students/kultornomistetskiy.webp",
+    photo: "kultornomistetskiy",
     email: "ternavska.viktoriia1625@vu.cdu.edu.ua",
   },
   {
@@ -46,7 +46,7 @@ const members = [
     role: "Спортивний відділ",
     bio: "Організовує спортивні заходи та змагання, підтримує студентські спортивні ініціативи й популяризує здоровий спосіб життя.",
     specialty: "A4.09 Середня освіта (Інформатика)",
-    photo: "assets/img/students/sportivniy.webp",
+    photo: "sportivniy",
     email: "zaitseva.anna1626@vu.cdu.edu.ua",
   },
   {
@@ -54,7 +54,7 @@ const members = [
     role: "Благодійний відділ",
     bio: "Організовує благодійні збори та волонтерські заходи, залучає студентів до допомоги військовим і тим, хто цього потребує.",
     specialty: "A4.04 Середня освіта (Математика)",
-    photo: "assets/img/students/blagodiyniy.webp",
+    photo: "blagodiyniy",
     email: "babak.karina1625@vu.cdu.edu.ua",
   },
   {
@@ -62,7 +62,7 @@ const members = [
     role: "Інформаційний відділ",
     bio: "Висвітлює діяльність студентської ради, створює інформаційні та медіаматеріали й інформує студентів про важливі події університету.",
     specialty: "A4.04 Середня освіта (Математика)",
-    photo: "assets/img/students/informatiyniy.webp",
+    photo: "informatiyniy",
     email: "kharchenko.anna1626@vu.cdu.edu.ua",
   },
   {
@@ -70,7 +70,7 @@ const members = [
     role: "Відділ зовнішніх зв'язків",
     bio: "Налагоджує співпрацю з іншими студентськими радами та організаціями, шукає партнерів і можливості для спільних проєктів.",
     specialty: "E6 Прикладна фізика та наноматеріали",
-    photo: "assets/img/students/zovnishizvaski.webp",
+    photo: "zovnishizvaski",
     email: "aliieva.sofiia1625@vu.cdu.edu.ua",
   },
   {
@@ -78,7 +78,7 @@ const members = [
     role: "Відділ проєктного менеджменту",
     bio: "Розробляє та координує студентські проєкти, шукає можливості для їх реалізації й допомагає втілювати студентські ініціативи.",
     specialty: "A4.09 Середня освіта (Інформатика)",
-    photo: "assets/img/students/menedzer.webp",
+    photo: "menedzer",
     email: "solodar.viktoriia1624@vu.cdu.edu.ua",
   },
   {
@@ -87,7 +87,7 @@ const members = [
     bio: "Веде документацію студентської ради, фіксує рішення засідань і відповідає за оформлення та збереження протоколів.",
     specialty:
       "G7 Автоматизація, комп’ютерно-інтегровані технології та робототехніка",
-    photo: "assets/img/students/sekretar.webp",
+    photo: "sekretar",
     email: "zhuravel.sofiia1625@vu.cdu.edu.ua",
   },
 ];
@@ -106,6 +106,8 @@ const emailEl = document.getElementById("memberEmail");
 
 let current = 0;
 
+let copyTimer;
+
 const pad = (n) => String(n).padStart(2, "0");
 
 // крапки
@@ -118,15 +120,36 @@ members.forEach((m, i) => {
   dotsEl.appendChild(dot);
 });
 
+const PHOTO_DIR = "assets/img/students/";
+const PHOTO_SIZES = "(max-width: 560px) 220px, 268px";
+
+const photoSet = (name) => {
+  const base = PHOTO_DIR + (name || "placeholder");
+  return {
+    srcset: `${base}_small.webp 270w, ${base}_big.webp 540w`,
+    src: `${base}_big.webp`, // запасний варіант для старих браузерів
+  };
+};
+
+// сусідні фото: ті самі srcset/sizes, щоб кеш збігся з реальним запитом
+const preload = (name) => {
+  const p = photoSet(name);
+  const img = new Image();
+  img.sizes = PHOTO_SIZES;
+  img.srcset = p.srcset;
+  img.src = p.src;
+};
+
 function show(index, direction = "next") {
   current = (index + members.length) % members.length;
   const m = members[current];
-  const preload = (src) => {
-    if (src) new Image().src = src;
-  };
 
-  photoEl.src = m.photo;
+  const p = photoSet(m.photo);
+  photoEl.sizes = PHOTO_SIZES;
+  photoEl.srcset = p.srcset;
+  photoEl.src = p.src;
   photoEl.alt = m.name;
+
   nameEl.textContent = m.name;
   roleEl.textContent = m.role;
   bioEl.textContent = m.bio || "";
@@ -148,12 +171,23 @@ function show(index, direction = "next") {
   });
   counterEl.textContent = `${pad(current + 1)}/${pad(members.length)}`;
 
-  // перезапуск анімації
   card.classList.remove("is-next", "is-prev");
   void card.offsetWidth;
   card.classList.add(direction === "next" ? "is-next" : "is-prev");
+
   preload(members[(current + 1) % members.length].photo);
   preload(members[(current - 1 + members.length) % members.length].photo);
+
+  clearTimeout(copyTimer);
+  if (m.email) {
+    emailEl.textContent = m.email;
+    emailEl.dataset.email = m.email;
+    contactEl.hidden = false;
+  } else {
+    emailEl.textContent = "";
+    delete emailEl.dataset.email;
+    contactEl.hidden = true;
+  }
 }
 
 const next = () => show(current + 1, "next");
@@ -169,20 +203,43 @@ slider.addEventListener("keydown", (e) => {
 });
 
 // свайп на телефоні
-let startX = 0;
+let startX = 0,
+  startY = 0;
 slider.addEventListener(
   "touchstart",
   (e) => {
     startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
   },
   { passive: true },
 );
+
 slider.addEventListener("touchend", (e) => {
   const dx = e.changedTouches[0].clientX - startX;
-  if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+  const dy = e.changedTouches[0].clientY - startY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy))
+    dx < 0 ? next() : prev();
 });
 
 show(0);
+
+emailEl.addEventListener("click", async () => {
+  const email = emailEl.dataset.email;
+  if (!email) return;
+
+  try {
+    await navigator.clipboard.writeText(email);
+    emailEl.textContent = "Скопійовано!";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      if (emailEl.dataset.email === email) {
+        emailEl.textContent = email;
+      }
+    }, 1500);
+  } catch {
+    // якщо браузер заблокував доступ до буфера (наприклад, при відкритті файлу без HTTPS/localhost)
+  }
+});
 
 // шоб швидше грузилось
 // window.addEventListener("load", () => {

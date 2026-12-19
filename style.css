@@ -433,7 +433,8 @@ a {
 }
 
 .slider__specialty--link {
-  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
   overflow-wrap: anywhere;
   transition:
     border-color 0.2s ease,
