@@ -243,6 +243,10 @@ a {
   line-height: 1;
   transition: all 0.2s ease;
 }
+.socials__link:hover {
+  color: var(--accent-hover);
+  transform: translateY(-2px);
+}
 
 /* Нижній рядок */
 .footer__bottom {
@@ -336,6 +340,7 @@ a {
 .slider__media {
   position: relative;
   width: 268px;
+  margin: 0 0 24px 24px;
 }
 
 .slider__backdrop {
@@ -791,8 +796,50 @@ a {
 }
 
 /* ===== адаптив ===== */
+
+@media (max-width: 924px) {
+  /* Hero: фото повністю + м'який градієнт по нижньому краю */
+  .hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+  .hero__picture {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+  .hero__bg {
+    height: auto;
+  }
+  .hero__overlay {
+    display: none;
+  }
+  .hero__picture::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24%;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 17, 30, 0) 0%,
+      rgba(11, 17, 30, 0.72) 70%,
+      var(--bg-primary) 100%
+    );
+    pointer-events: none;
+  }
+  .hero__content {
+    margin-top: -6px;
+  }
+  .hero__title {
+    text-shadow: none;
+  }
+}
 @media (max-width: 880px) {
-  /* Чим ми займаємось */
   .about {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -806,6 +853,7 @@ a {
   .tags {
     justify-content: center;
   }
+
   .slider {
     flex-wrap: wrap;
     justify-content: center;
@@ -832,81 +880,6 @@ a {
   }
   .footer__brand {
     grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 640px) {
-  .logo__text {
-    font-size: 14px;
-  }
-
-  .hero {
-    min-height: 72vh;
-    padding-bottom: 32px;
-  }
-}
-
-@media (max-width: 560px) {
-  /* Слайдер */
-  .slider {
-    gap: 10px;
-  }
-  .slider__arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 16px;
-  }
-  .slider__media,
-  .slider__photo {
-    /* width: 220px; */
-    height: auto;
-  }
-  .slider__media {
-    margin: 0 0 18px 18px;
-  }
-  .slider__backdrop {
-    transform: translate(-18px, 18px);
-  }
-
-  /* Документи */
-  .doc__head {
-    padding: 16px;
-    gap: 12px;
-  }
-  .doc__inner {
-    padding-inline: 16px;
-  }
-  .doc__btn {
-    flex: 1 1 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer__grid {
-    grid-template-columns: 1fr;
-  }
-  .footer__bottom-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__title,
-  .slider__content.is-next,
-  .slider__content.is-prev {
-    animation: none;
-  }
-
-  .doc__body,
-  .doc__chevron {
-    transition: none;
-  }
-
-  .collage__slot img {
-    transition: opacity 0.3s ease;
-    transform: none;
   }
 }
 
@@ -954,59 +927,158 @@ a {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav,
-  .burger span {
-    transition: none;
-  }
-}
-
 @media (max-width: 640px) {
-  /* розмиття під час скролу дороге для GPU, а фон хедера і так майже непрозорий */
+  .container {
+    padding-inline: 16px;
+  }
+
+  /* Хедер в один рядок без важкого blur на GPU */
   .header {
     backdrop-filter: none;
     background-color: var(--bg-secondary);
   }
-  /* повільне наближення в колажі: зайве навантаження і батарея */
+  .header__inner {
+    height: 64px;
+    gap: 12px;
+  }
+  .logo {
+    gap: 10px;
+  }
+  .logo__img {
+    width: 38px;
+    height: 38px;
+  }
+  .logo__text {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .nav {
+    padding-inline: 16px;
+  }
+
+  /* Hero: фото повністю + м'який градієнт по самому краю фото */
+  .hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+  .hero__picture {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+  .hero__bg {
+    height: auto;
+  }
+  .hero__overlay {
+    display: none;
+  }
+  .hero__picture::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24%;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 17, 30, 0) 0%,
+      rgba(11, 17, 30, 0.72) 70%,
+      var(--bg-primary) 100%
+    );
+    pointer-events: none;
+  }
+  .hero__content {
+    margin-top: -6px;
+  }
+  .hero__title {
+    text-shadow: none;
+  }
+  .hero__title-main {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+  .hero__title-sub {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  /* Менша діра між секціями на телефоні */
+  .section {
+    padding-top: 52px;
+  }
+  .section__title {
+    margin-bottom: 32px;
+  }
+
+  /* Легший колаж на мобільному */
   .collage__slot img {
     transform: none;
     transition: opacity 0.6s ease;
   }
 }
 
-/* Телефони: фото показується повністю без обрізання людей, текст — одразу під ним */
-@media (max-width: 640px) {
-  .hero {
-    min-height: auto;
+@media (max-width: 560px) {
+  .slider {
+    gap: 10px;
+  }
+  .slider__arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+  .slider__media,
+  .slider__photo {
+    width: 220px;
+    height: auto;
+  }
+  .slider__media {
+    margin: 0 0 18px 18px;
+  }
+  .slider__backdrop {
+    transform: translate(-18px, 18px);
+  }
+
+  .doc__head {
+    padding: 16px;
+    gap: 12px;
+  }
+  .doc__inner {
+    padding-inline: 16px;
+  }
+  .doc__btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .footer__bottom-inner {
     flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding-bottom: 32px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__title,
+  .slider__content.is-next,
+  .slider__content.is-prev {
+    animation: none;
   }
 
-  .hero__picture {
-    position: relative;
-    inset: auto;
-    height: auto;
+  .doc__body,
+  .doc__chevron,
+  .nav,
+  .burger span {
+    transition: none;
   }
 
-  .hero__bg {
-    height: auto;
-  }
-
-  .hero__overlay {
-    /* градієнт лишається поверх нижнього краю фото й плавно переходить у фон */
-    bottom: auto;
-    height: 100%;
-    background: linear-gradient(
-      180deg,
-      rgba(11, 17, 30, 0) 58%,
-      rgba(11, 17, 30, 0.85) 82%,
-      var(--bg-primary) 100%
-    );
-  }
-
-  .hero__content {
-    margin-top: -18px;
+  .collage__slot img {
+    transition: opacity 0.3s ease;
+    transform: none;
   }
 }
