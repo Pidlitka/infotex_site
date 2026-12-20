@@ -372,3 +372,8 @@ document.addEventListener("click", (e) => {
 window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => {
   if (e.matches) setMenu(false);
 });
+
+const yearEl = document.getElementById("currentYear");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
