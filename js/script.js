@@ -131,7 +131,6 @@ const photoSet = (name) => {
   };
 };
 
-// сусідні фото: ті самі srcset/sizes, щоб кеш збігся з реальним запитом
 const preload = (name) => {
   const p = photoSet(name);
   const img = new Image();
@@ -140,7 +139,7 @@ const preload = (name) => {
   img.src = p.src;
 };
 
-function show(index, direction = "next") {
+function show(index, direction = "next", animate = true) {
   current = (index + members.length) % members.length;
   const m = members[current];
 
@@ -155,29 +154,6 @@ function show(index, direction = "next") {
   bioEl.textContent = m.bio || "";
   specEl.textContent = m.specialty || "";
 
-  if (m.email) {
-    emailEl.textContent = m.email;
-    emailEl.href = `mailto:${m.email}`;
-    contactEl.hidden = false;
-  } else {
-    emailEl.textContent = "";
-    emailEl.removeAttribute("href");
-    contactEl.hidden = true;
-  }
-
-  [...dotsEl.children].forEach((d, i) => {
-    d.classList.toggle("is-active", i === current);
-    d.setAttribute("aria-current", i === current ? "true" : "false");
-  });
-  counterEl.textContent = `${pad(current + 1)}/${pad(members.length)}`;
-
-  card.classList.remove("is-next", "is-prev");
-  void card.offsetWidth;
-  card.classList.add(direction === "next" ? "is-next" : "is-prev");
-
-  preload(members[(current + 1) % members.length].photo);
-  preload(members[(current - 1 + members.length) % members.length].photo);
-
   clearTimeout(copyTimer);
   if (m.email) {
     emailEl.textContent = m.email;
@@ -188,7 +164,25 @@ function show(index, direction = "next") {
     delete emailEl.dataset.email;
     contactEl.hidden = true;
   }
+
+  [...dotsEl.children].forEach((d, i) => {
+    d.classList.toggle("is-active", i === current);
+    d.setAttribute("aria-current", i === current ? "true" : "false");
+  });
+  counterEl.textContent = `${pad(current + 1)}/${pad(members.length)}`;
+
+  if (animate) {
+    card.classList.remove("is-next", "is-prev");
+    void card.offsetWidth;
+    card.classList.add(direction === "next" ? "is-next" : "is-prev");
+  }
+
+  preload(members[(current + 1) % members.length].photo);
+  preload(members[(current - 1 + members.length) % members.length].photo);
 }
+
+// на старті без зайвого ривка анімації:
+show(0, "next", false);
 
 const next = () => show(current + 1, "next");
 const prev = () => show(current - 1, "prev");
@@ -196,13 +190,11 @@ const prev = () => show(current - 1, "prev");
 document.getElementById("nextMember").addEventListener("click", next);
 document.getElementById("prevMember").addEventListener("click", prev);
 
-// клавіатура (коли слайдер у фокусі)
 slider.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") next();
   if (e.key === "ArrowLeft") prev();
 });
 
-// свайп на телефоні
 let startX = 0,
   startY = 0;
 slider.addEventListener(
@@ -213,15 +205,12 @@ slider.addEventListener(
   },
   { passive: true },
 );
-
 slider.addEventListener("touchend", (e) => {
   const dx = e.changedTouches[0].clientX - startX;
   const dy = e.changedTouches[0].clientY - startY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy))
     dx < 0 ? next() : prev();
 });
-
-show(0);
 
 emailEl.addEventListener("click", async () => {
   const email = emailEl.dataset.email;
@@ -240,17 +229,6 @@ emailEl.addEventListener("click", async () => {
     // якщо браузер заблокував доступ до буфера (наприклад, при відкритті файлу без HTTPS/localhost)
   }
 });
-
-// шоб швидше грузилось
-// window.addEventListener("load", () => {
-//   const uniquePhotos = [
-//     ...new Set(members.map((m) => m.photo).filter(Boolean)),
-//   ];
-//   uniquePhotos.forEach((src) => {
-//     const img = new Image();
-//     img.src = src;
-//   });
-// });
 
 // колаж діяльність
 // знмінювать кількість якщо додаю фото
