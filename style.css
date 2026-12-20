@@ -950,3 +950,16 @@ a {
     transition: none;
   }
 }
+
+@media (max-width: 640px) {
+  /* розмиття під час скролу дороге для GPU, а фон хедера і так майже непрозорий */
+  .header {
+    backdrop-filter: none;
+    background-color: var(--bg-secondary);
+  }
+  /* повільне наближення в колажі: зайве навантаження і батарея */
+  .collage__slot img {
+    transform: none;
+    transition: opacity 0.6s ease;
+  }
+}
