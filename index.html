@@ -36,6 +36,7 @@
           <a href="#hero" class="nav__link">Головна</a>
           <a href="#members" class="nav__link">Учасники</a>
           <a href="#activities" class="nav__link">Діяльність</a>
+          <a href="#surveys" class="nav__link">Опитування</a>
           <a href="#documents" class="nav__link">Документи</a>
         </nav>
 
@@ -196,6 +197,115 @@
           <hr class="section__divider" />
         </div>
       </section>
+
+      <!-- опитування -->
+      <section class="section" id="surveys">
+        <div class="container">
+          <h2 class="section__title">Опитування</h2>
+
+          <p class="surveys__lead">
+            Цей розділ призначений для опитувань студентів. За вашими
+            відповідями ми ухвалюємо рішення та готуємо пропозиції щодо
+            покращення освітнього процесу й діяльності студентського
+            самоврядування.
+          </p>
+
+          <div class="trust">
+            <div class="trust__text">
+              <strong>Скринька довіри</strong>
+              <span>Маєте ідею, пропозицію чи скаргу? Напишіть нам!</span>
+            </div>
+            <a
+              class="doc__btn doc__btn--primary"
+              href="https://forms.gle/mXtdU9xJBUaGE3bA7"
+              target="_blank"
+              rel="noopener"
+            >
+              Заповнити →
+            </a>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Розділи опитувань">
+            <button
+              class="tabs__btn is-active"
+              role="tab"
+              id="tab-active"
+              aria-selected="true"
+              aria-controls="panel-active"
+              type="button"
+            >
+              Активні
+            </button>
+            <button
+              class="tabs__btn"
+              role="tab"
+              id="tab-results"
+              aria-selected="false"
+              aria-controls="panel-results"
+              type="button"
+            >
+              Результати
+            </button>
+          </div>
+
+          <div
+            class="tabs__panel"
+            id="panel-active"
+            role="tabpanel"
+            aria-labelledby="tab-active"
+          >
+            <div class="surveys__list" data-list>
+              <!-- ТУТ -->
+              <!-- <article class="survey">
+                <div class="survey__body">
+                  <h3 class="survey__title">
+                    Чи потрібен клуб англійської мови?
+                  </h3>
+                  <p class="survey__meta">До 30.01 · близько 2 хв</p>
+                </div>
+                <a
+                  class="doc__btn doc__btn--primary"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  >Пройти →</a
+                >
+              </article> -->
+            </div>
+            <p class="surveys__empty" data-empty hidden>
+              Зараз активних опитувань немає.
+            </p>
+          </div>
+
+          <div
+            class="tabs__panel"
+            id="panel-results"
+            role="tabpanel"
+            aria-labelledby="tab-results"
+            hidden
+          >
+            <div class="surveys__list" data-list>
+              <!-- ТУТ -->
+              <!-- <article class="result">
+                <p class="result__label">Аналіз опитування</p>
+                <h3 class="result__title">
+                  68% студентів хочуть розмовний клуб англійської
+                </h3>
+                <p class="result__label">Результат</p>
+                <p class="result__text">
+                  Було відкрито клуб, зустрічі щочетверга о 16:00.
+                </p>
+              </article> -->
+            </div>
+            <p class="surveys__empty" data-empty hidden>
+              Результати з'являться, щойно проаналізуємо опитування.
+            </p>
+          </div>
+
+          <hr class="section__divider" />
+        </div>
+      </section>
+
       <!-- документи -->
       <section class="section" id="documents">
         <div class="container">

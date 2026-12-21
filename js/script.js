@@ -377,3 +377,36 @@ const yearEl = document.getElementById("currentYear");
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
+
+// опитування
+const tabBtns = [...document.querySelectorAll(".tabs__btn")];
+
+function selectTab(btn) {
+  tabBtns.forEach((b) => {
+    const on = b === btn;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+
+tabBtns.forEach((btn, i) => {
+  btn.addEventListener("click", () => selectTab(btn));
+  btn.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const nextBtn =
+      tabBtns[
+        (i + (e.key === "ArrowRight" ? 1 : -1) + tabBtns.length) %
+          tabBtns.length
+      ];
+    nextBtn.focus();
+    selectTab(nextBtn);
+  });
+});
+
+// порожній стан: показати текст, якщо карток немає
+document.querySelectorAll(".tabs__panel").forEach((panel) => {
+  const hasItems = panel.querySelector("[data-list]").children.length > 0;
+  panel.querySelector("[data-empty]").hidden = hasItems;
+});
